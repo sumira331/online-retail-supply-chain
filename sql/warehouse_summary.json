@@ -1,0 +1,366 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-30T13:25:47Z",
+    "script": "13_build_warehouse.py",
+    "python": "3.12.14",
+    "sqlite_version": "3.53.1",
+    "database_path": "sql/online_retail_dw.sqlite",
+    "database_bytes": 100823040,
+    "database_sha256": "8E9151AA9E49D1D649B73E7FEC11CAFF1472B8E8F69D8BFA3BDFEFA6183FA5E3",
+    "engine_note": "本机没有MySQL服务/驱动，所以实际可运行仓库使用Python内置SQLite；仍是完整SQL星型模型。"
+  },
+  "table_rows": {
+    "dim_date": 374,
+    "dim_week": 52,
+    "dim_sku": 3907,
+    "dim_strategy": 18,
+    "fact_sales_lines": 527115,
+    "fact_weekly_demand": 203164,
+    "fact_forecast_sku": 46668,
+    "fact_inventory_policy": 68562,
+    "fact_policy_benchmark": 288,
+    "fact_final_policy": 3907
+  },
+  "views": [
+    "vw_abc_xyz_matrix",
+    "vw_forecast_benchmark",
+    "vw_forecast_by_segment",
+    "vw_policy_benchmark_overall",
+    "vw_final_policy_coverage"
+  ],
+  "abc_xyz_matrix": [
+    {
+      "abc_class": "A",
+      "xyz_class": "X",
+      "sku_count": 358,
+      "sales_amount": 4848485.87,
+      "demand_units": 2221470
+    },
+    {
+      "abc_class": "A",
+      "xyz_class": "Y",
+      "sku_count": 180,
+      "sales_amount": 1976965.66,
+      "demand_units": 624393
+    },
+    {
+      "abc_class": "A",
+      "xyz_class": "Z",
+      "sku_count": 21,
+      "sales_amount": 163572.31,
+      "demand_units": 44225
+    },
+    {
+      "abc_class": "B",
+      "xyz_class": "X",
+      "sku_count": 355,
+      "sales_amount": 918408.3,
+      "demand_units": 686339
+    },
+    {
+      "abc_class": "B",
+      "xyz_class": "Y",
+      "sku_count": 397,
+      "sales_amount": 974383.19,
+      "demand_units": 604263
+    },
+    {
+      "abc_class": "B",
+      "xyz_class": "Z",
+      "sku_count": 40,
+      "sales_amount": 99607.55,
+      "demand_units": 35169
+    },
+    {
+      "abc_class": "C",
+      "xyz_class": "N",
+      "sku_count": 18,
+      "sales_amount": 919.55,
+      "demand_units": 0
+    },
+    {
+      "abc_class": "C",
+      "xyz_class": "X",
+      "sku_count": 260,
+      "sales_amount": 216255.25,
+      "demand_units": 241475
+    },
+    {
+      "abc_class": "C",
+      "xyz_class": "Y",
+      "sku_count": 1368,
+      "sales_amount": 646059.95,
+      "demand_units": 584939
+    },
+    {
+      "abc_class": "C",
+      "xyz_class": "Z",
+      "sku_count": 910,
+      "sales_amount": 134362.69,
+      "demand_units": 100256
+    }
+  ],
+  "forecast_benchmark": [
+    {
+      "model": "moving_avg_4",
+      "horizon_weeks": 1,
+      "wmape_pct": 65.1676,
+      "bias_pct": -9.4076
+    },
+    {
+      "model": "moving_avg_8",
+      "horizon_weeks": 1,
+      "wmape_pct": 64.7815,
+      "bias_pct": -15.4795
+    },
+    {
+      "model": "naive_last",
+      "horizon_weeks": 1,
+      "wmape_pct": 75.5217,
+      "bias_pct": -3.9498
+    },
+    {
+      "model": "ses_alpha_0.2",
+      "horizon_weeks": 1,
+      "wmape_pct": 63.2757,
+      "bias_pct": -15.8994
+    },
+    {
+      "model": "moving_avg_4",
+      "horizon_weeks": 2,
+      "wmape_pct": 67.317,
+      "bias_pct": -13.0373
+    },
+    {
+      "model": "moving_avg_8",
+      "horizon_weeks": 2,
+      "wmape_pct": 67.1272,
+      "bias_pct": -18.545
+    },
+    {
+      "model": "naive_last",
+      "horizon_weeks": 2,
+      "wmape_pct": 77.0347,
+      "bias_pct": -6.8912
+    },
+    {
+      "model": "ses_alpha_0.2",
+      "horizon_weeks": 2,
+      "wmape_pct": 65.6041,
+      "bias_pct": -18.8868
+    },
+    {
+      "model": "moving_avg_4",
+      "horizon_weeks": 4,
+      "wmape_pct": 71.8878,
+      "bias_pct": -19.3048
+    },
+    {
+      "model": "moving_avg_8",
+      "horizon_weeks": 4,
+      "wmape_pct": 70.9477,
+      "bias_pct": -24.5674
+    },
+    {
+      "model": "naive_last",
+      "horizon_weeks": 4,
+      "wmape_pct": 81.4205,
+      "bias_pct": -15.5255
+    },
+    {
+      "model": "ses_alpha_0.2",
+      "horizon_weeks": 4,
+      "wmape_pct": 69.9586,
+      "bias_pct": -24.5411
+    }
+  ],
+  "final_policy_coverage": {
+    "calibrated_candidate": 3809,
+    "cold_start_insufficient_history": 80,
+    "no_window_demand_review": 18
+  },
+  "selected_policy_overall": {
+    "service_rate_pct": 94.864794,
+    "hits": 18067,
+    "holdout_observations": 19045,
+    "median_safety_stock_raw": 51.392628,
+    "median_ss_weeks_pre": 9.750346
+  },
+  "quality_checks": [
+    {
+      "id": "foreign_keys_clean",
+      "passed": true,
+      "detail": "PRAGMA foreign_key_check empty"
+    },
+    {
+      "id": "integrity_check",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "count_dim_date",
+      "passed": true,
+      "detail": {
+        "actual": 374,
+        "expected": 374
+      }
+    },
+    {
+      "id": "count_dim_week",
+      "passed": true,
+      "detail": {
+        "actual": 52,
+        "expected": 52
+      }
+    },
+    {
+      "id": "count_dim_sku",
+      "passed": true,
+      "detail": {
+        "actual": 3907,
+        "expected": 3907
+      }
+    },
+    {
+      "id": "count_dim_strategy",
+      "passed": true,
+      "detail": {
+        "actual": 18,
+        "expected": 18
+      }
+    },
+    {
+      "id": "count_fact_sales_lines",
+      "passed": true,
+      "detail": {
+        "actual": 527115,
+        "expected": 527115
+      }
+    },
+    {
+      "id": "count_fact_weekly_demand",
+      "passed": true,
+      "detail": {
+        "actual": 203164,
+        "expected": 203164
+      }
+    },
+    {
+      "id": "count_fact_forecast_sku",
+      "passed": true,
+      "detail": {
+        "actual": 46668,
+        "expected": 46668
+      }
+    },
+    {
+      "id": "count_fact_inventory_policy",
+      "passed": true,
+      "detail": {
+        "actual": 68562,
+        "expected": 68562
+      }
+    },
+    {
+      "id": "count_fact_policy_benchmark",
+      "passed": true,
+      "detail": {
+        "actual": 288,
+        "expected": 288
+      }
+    },
+    {
+      "id": "count_fact_final_policy",
+      "passed": true,
+      "detail": {
+        "actual": 3907,
+        "expected": 3907
+      }
+    },
+    {
+      "id": "sales_amount_reconcile",
+      "passed": true,
+      "detail": 9979020.32
+    },
+    {
+      "id": "demand_units_reconcile",
+      "passed": true,
+      "detail": 5142529
+    },
+    {
+      "id": "dim_sku_classes",
+      "passed": true,
+      "detail": {
+        "A": 559,
+        "B": 792,
+        "C": 2556
+      }
+    },
+    {
+      "id": "dim_sku_xyz",
+      "passed": true,
+      "detail": {
+        "N": 18,
+        "X": 973,
+        "Y": 1945,
+        "Z": 971
+      }
+    },
+    {
+      "id": "matrix_view_rows",
+      "passed": true,
+      "detail": {
+        "nonempty_cells": 10,
+        "sku_sum": 3907
+      }
+    },
+    {
+      "id": "policy_view_selected",
+      "passed": true,
+      "detail": {
+        "service_rate_pct": 94.864794,
+        "hits": 18067,
+        "holdout_observations": 19045,
+        "median_safety_stock_raw": 51.392628,
+        "median_ss_weeks_pre": 9.750346
+      }
+    },
+    {
+      "id": "final_policy_coverage",
+      "passed": true,
+      "detail": {
+        "calibrated_candidate": 3809,
+        "cold_start_insufficient_history": 80,
+        "no_window_demand_review": 18
+      }
+    },
+    {
+      "id": "forecast_view_rows",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "id": "selected_strategy_dimension",
+      "passed": true,
+      "detail": "moving_avg_4__empirical_pooled_xyz"
+    },
+    {
+      "id": "sales_line_duplicate_types",
+      "passed": true,
+      "detail": {
+        "0": 521915,
+        "1": 5200
+      }
+    },
+    {
+      "id": "inputs_unchanged",
+      "passed": true,
+      "detail": "input hashes before/after"
+    }
+  ],
+  "quality_summary": {
+    "passed": 23,
+    "total": 23,
+    "all_passed": true
+  }
+}
