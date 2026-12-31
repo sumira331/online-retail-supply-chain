@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.tmp*
+
+# Raw data and locally built large artifacts: obtain/rebuild rather than commit
+data/Online Retail.xlsx
+data/raw/
+data/cleaned/*
+!data/cleaned/final_sku_policy.csv
+!data/cleaned/final_strategy_parameters.csv
+!data/cleaned/final_strategy_summary.json
+!data/cleaned/error_buffer_policy_summary.csv
+!data/cleaned/error_buffer_cold_start_skus.csv
+!data/cleaned/forecast_metrics_summary.csv
+sql/*.sqlite
+*.tmp
+*.tmp.docx
