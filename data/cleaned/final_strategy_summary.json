@@ -1,0 +1,167 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-30T13:21:57Z",
+    "script": "12_finalize_strategy.py",
+    "python": "3.12.14",
+    "pandas": "3.0.1",
+    "inputs_unchanged": true,
+    "inputs": {
+      "abc_xyz_sku_adj24": "6CF05CD639F3F68BE7937A3F3F2AC167708EC247EEACE3C73137137184567562",
+      "weekly_demand_wide_adj24": "132071288C45D478CFB2C9E63D8CEEB0D0879CE2EC3CED529C6C42C72FD4C9A4",
+      "error_buffer_policy_sku": "1D5A2EEC88FA67B082712AEB945782B0DAFAF73A621DB3BC366434A17D5E9BC1",
+      "error_buffer_policy_summary": "212B233DBB4849D7C62598585FF5A71E186214AD0A3FAAFF24C705C1B8CC2C94",
+      "error_buffer_summary": "A1E3CF97E811AF088D3AF616B352C4939DCF4E76ADC8A471A4D4C3368F972914"
+    }
+  },
+  "confirmed_candidate_policy": {
+    "strategy_id": "moving_avg_4__empirical_pooled_xyz",
+    "forecast_method": "moving_avg_4",
+    "forecast_level": "mean(W49–W52) at end of W52; F_LT=2×level for next lead-time window",
+    "lead_time_weeks": 2,
+    "target_csl": 0.95,
+    "buffer_multipliers_xyz": {
+      "X": 2.358227,
+      "Y": 3.380148,
+      "Z": 3.46738
+    },
+    "calibration": "W40–46 six two-week windows using MA4 underforecast errors normalized by σL_pre=√2×std(W1–46), pooled by XYZ, Q95.",
+    "holdout": "W47–52 five non-overlapping actual weeks; no re-calibration.",
+    "overall_service_pct": 94.864794,
+    "holdout_hits": 18067,
+    "holdout_observations": 19045,
+    "xyz_service_pct": {
+      "X": 94.224049,
+      "Y": 94.250386,
+      "Z": 96.893855
+    },
+    "median_safety_stock_raw": 51.392628,
+    "median_safety_stock_units": 52.0,
+    "median_safety_stock_weeks_pre": 9.750346,
+    "p90_safety_stock_weeks_pre": 24.299167,
+    "normal_preholdout_service_pct": 82.158047,
+    "normal_preholdout_median_ss_raw": 28.054863,
+    "normal_preholdout_median_ss_weeks": 4.744732,
+    "service_gain_pp_vs_normal_preholdout": 12.7067,
+    "median_buffer_ratio_vs_normal_preholdout": 1.8319
+  },
+  "scope": {
+    "all_entity_skus": 3907,
+    "calibrated_candidate_skus": 3809,
+    "cold_start_not_calibrated": 80,
+    "N_no_window_demand_not_calibrated": 18,
+    "note": "最终策略表覆盖全部3907；只有3809成熟SKU有公式化候选参数。80冷启动、18N分别人工审查，数值留空。"
+  },
+  "cautions": [
+    "公开数据集、假设情景；不是企业上线/实际降本/最优模型。",
+    "80冷启动SKU前46周零需求，需要新品首单流程；N18窗口内无需求，需查停售/季节/数据。",
+    "验证5窗口共享周且分组标签为全期事后画像；有效样本有限。",
+    "缓冲成本上升；无库存成本/缺货损失/MOQ/仓容，不能声称利润最优。",
+    "阈值与校准来自本窗口；真实部署需滚动重估/漂移监控。"
+  ],
+  "quality_checks": [
+    {
+      "id": "input_hashes",
+      "passed": true,
+      "detail": {
+        "abc_xyz_sku_adj24": "6CF05CD639F3F68BE7937A3F3F2AC167708EC247EEACE3C73137137184567562",
+        "weekly_demand_wide_adj24": "132071288C45D478CFB2C9E63D8CEEB0D0879CE2EC3CED529C6C42C72FD4C9A4",
+        "error_buffer_policy_sku": "1D5A2EEC88FA67B082712AEB945782B0DAFAF73A621DB3BC366434A17D5E9BC1",
+        "error_buffer_policy_summary": "212B233DBB4849D7C62598585FF5A71E186214AD0A3FAAFF24C705C1B8CC2C94",
+        "error_buffer_summary": "A1E3CF97E811AF088D3AF616B352C4939DCF4E76ADC8A471A4D4C3368F972914"
+      }
+    },
+    {
+      "id": "confirmed_strategy_exists",
+      "passed": true,
+      "detail": {
+        "all_skus": 3907,
+        "policy_strategies": 18
+      }
+    },
+    {
+      "id": "selected_policy_parameters",
+      "passed": true,
+      "detail": {
+        "overall_service_pct": 94.864794,
+        "xyz_service": [
+          {
+            "GroupValue": "X",
+            "ServiceRatePct": 94.224049
+          },
+          {
+            "GroupValue": "Y",
+            "ServiceRatePct": 94.250386
+          },
+          {
+            "GroupValue": "Z",
+            "ServiceRatePct": 96.893855
+          }
+        ],
+        "median_ss_raw": 51.392628,
+        "multipliers": {
+          "X": 2.358227,
+          "Y": 3.380148,
+          "Z": 3.46738
+        }
+      }
+    },
+    {
+      "id": "status_partition",
+      "passed": true,
+      "detail": {
+        "calibrated": 3809,
+        "cold_start": 80,
+        "N": 18
+      }
+    },
+    {
+      "id": "final_policy_values",
+      "passed": true,
+      "detail": {
+        "status_counts": {
+          "calibrated_candidate": 3809,
+          "cold_start_insufficient_history": 80,
+          "no_window_demand_review": 18
+        },
+        "next_forecast_sum": 329968.5,
+        "next_rop_units_sum": 855150
+      }
+    },
+    {
+      "id": "pooled_multiplier_recompute",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 0.0004256404799889424
+      }
+    },
+    {
+      "id": "csv_readback",
+      "passed": true,
+      "detail": {
+        "final_rows": 3907,
+        "params_rows": 3,
+        "status_counts": {
+          "calibrated_candidate": 3809,
+          "cold_start_insufficient_history": 80,
+          "no_window_demand_review": 18
+        }
+      }
+    },
+    {
+      "id": "inputs_unchanged",
+      "passed": true,
+      "detail": {
+        "abc_xyz_sku_adj24": "6CF05CD639F3F68BE7937A3F3F2AC167708EC247EEACE3C73137137184567562",
+        "weekly_demand_wide_adj24": "132071288C45D478CFB2C9E63D8CEEB0D0879CE2EC3CED529C6C42C72FD4C9A4",
+        "error_buffer_policy_sku": "1D5A2EEC88FA67B082712AEB945782B0DAFAF73A621DB3BC366434A17D5E9BC1",
+        "error_buffer_policy_summary": "212B233DBB4849D7C62598585FF5A71E186214AD0A3FAAFF24C705C1B8CC2C94",
+        "error_buffer_summary": "A1E3CF97E811AF088D3AF616B352C4939DCF4E76ADC8A471A4D4C3368F972914"
+      }
+    }
+  ],
+  "quality_summary": {
+    "passed": 8,
+    "total": 8,
+    "all_passed": true
+  }
+}

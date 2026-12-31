@@ -1,0 +1,81 @@
+StockCode,PrimaryDescription,ABCClass,XYZClass,ABCRank,Pre46DemandTotal,Holdout47_52DemandTotal,Full52DemandTotal,ExclusionReason
+23581,JUMBO BAG PAISLEY PARK,A,Y,188,0,4544,4544,zero_demand_first46_weeks_cold_start
+23582,VINTAGE DOILY JUMBO BAG RED ,A,Z,221,0,4247,4247,zero_demand_first46_weeks_cold_start
+23583,LUNCH BAG PAISLEY PARK  ,A,Y,459,0,3097,3097,zero_demand_first46_weeks_cold_start
+23552,BICYCLE PUNCTURE REPAIR KIT ,B,Z,632,0,780,780,zero_demand_first46_weeks_cold_start
+23497,CLASSIC CHROME BICYCLE BELL ,B,Y,672,0,1659,1659,zero_demand_first46_weeks_cold_start
+23681,LUNCH BAG RED VINTAGE DOILY,B,Z,894,0,1328,1328,zero_demand_first46_weeks_cold_start
+23498,CLASSIC BICYCLE CLIPS ,B,Z,931,0,635,635,zero_demand_first46_weeks_cold_start
+23598,PAPER BUNTING VINTAGE PARTY,C,Z,1459,0,236,236,zero_demand_first46_weeks_cold_start
+23562,SET OF 6 RIBBONS PERFECTLY PRETTY  ,C,Z,1895,0,93,93,zero_demand_first46_weeks_cold_start
+23597,PAPER BUNTING PAISLEY PARK,C,Z,1951,0,118,118,zero_demand_first46_weeks_cold_start
+23428,IVORY RETRO KITCHEN WALL CLOCK,C,Z,1964,0,59,59,zero_demand_first46_weeks_cold_start
+23560,SET OF 6 RIBBONS COUNTRY STYLE,C,Z,2207,0,70,70,zero_demand_first46_weeks_cold_start
+23691,WRAP KEEP CALM BIRTHDAY,C,Z,2236,0,1000,1000,zero_demand_first46_weeks_cold_start
+23561,SET OF 6 RIBBONS PARTY,C,Z,2246,0,58,58,zero_demand_first46_weeks_cold_start
+23576,SNACK TRAY RED VINTAGE DOILY,C,Z,2354,0,63,63,zero_demand_first46_weeks_cold_start
+23429,RED RETRO KITCHEN WALL CLOCK,C,Z,2355,0,43,43,zero_demand_first46_weeks_cold_start
+23575,SNACK TRAY PAISLEY PARK,C,Z,2402,0,61,61,zero_demand_first46_weeks_cold_start
+23695,DOILY THANK YOU CARD,C,Z,2471,0,571,571,zero_demand_first46_weeks_cold_start
+23495,SET OF 3 PANTRY WOODEN SPOONS,C,Z,2509,0,190,190,zero_demand_first46_weeks_cold_start
+23430,BLUE RETRO KITCHEN WALL CLOCK,C,Z,2515,0,31,31,zero_demand_first46_weeks_cold_start
+23440,PAINT YOUR OWN EGGS IN CRATE,C,Z,2520,0,19,19,zero_demand_first46_weeks_cold_start
+23474,WOODLAND SMALL BLUE FELT HEART,C,Y,2569,0,282,282,zero_demand_first46_weeks_cold_start
+23475,WOODLAND SMALL PINK FELT HEART,C,Z,2634,0,260,260,zero_demand_first46_weeks_cold_start
+23580,SNACK TRAY HAPPY FOREST  ,C,Z,2641,0,79,79,zero_demand_first46_weeks_cold_start
+23697,A PRETTY THANK YOU CARD,C,Z,2733,0,394,394,zero_demand_first46_weeks_cold_start
+23694,PAISLEY PARK CARD,C,Z,2812,0,299,299,zero_demand_first46_weeks_cold_start
+23496,PANTRY KITCHEN THERMOMETER ,C,Z,2844,0,88,88,zero_demand_first46_weeks_cold_start
+23304,SET 4 PICNIC CUTLERY CHERRY ,C,Z,2899,0,47,47,zero_demand_first46_weeks_cold_start
+23303,SET 4 PICNIC CUTLERY FONDANT,C,Z,2939,0,53,53,zero_demand_first46_weeks_cold_start
+23578,SNACK TRAY RED GINGHAM,C,Z,2942,0,36,36,zero_demand_first46_weeks_cold_start
+21370,MIRRORED WALL ART FOXY,C,Z,3034,0,9,9,zero_demand_first46_weeks_cold_start
+23442,12 HANGING EGGS HAND PAINTED,C,Z,3088,0,32,32,zero_demand_first46_weeks_cold_start
+72783,BLACK SIL'T SQU CANDLE PLATE ,C,Z,3434,0,12,12,zero_demand_first46_weeks_cold_start
+46776f,WOVEN ROSE GARDEN CUSHION COVER ,C,Z,3474,0,7,7,zero_demand_first46_weeks_cold_start
+35598A,DUSTY PINK CHRISTMAS TREE 60CM,C,Z,3492,0,9,9,zero_demand_first46_weeks_cold_start
+23636,SET 10 CARDS WISHING TREE 17116,C,Z,3498,0,5,5,zero_demand_first46_weeks_cold_start
+23645,SET 10 CHRISTMAS CARDS HOHOHO 16956,C,Z,3544,0,7,7,zero_demand_first46_weeks_cold_start
+23692,WRAP A PRETTY THANK YOU,C,Z,3554,0,50,50,zero_demand_first46_weeks_cold_start
+46776a,WOVEN BUBBLE GUM CUSHION COVER,C,Z,3558,0,5,5,zero_demand_first46_weeks_cold_start
+23616,SET 10 CARDS JINGLE BELLS 17217,C,Z,3565,0,5,5,zero_demand_first46_weeks_cold_start
+90162A,ANT SILVER TURQUOISE BOUDICCA RING,C,Z,3587,0,6,6,zero_demand_first46_weeks_cold_start
+90179B,PURPLE FINE BEAD NECKLACE W TASSEL,C,Z,3589,0,2,2,zero_demand_first46_weeks_cold_start
+23627,SET 10 CARDS XMAS GRAPHIC  17218,C,Z,3595,0,7,7,zero_demand_first46_weeks_cold_start
+84031a,CHARLIE+LOLA RED HOT WATER BOTTLE ,C,Z,3610,0,1,1,zero_demand_first46_weeks_cold_start
+84031b,CHARLIE LOLA BLUE HOT WATER BOTTLE ,C,Z,3611,0,1,1,zero_demand_first46_weeks_cold_start
+17191A,ROSE FLOWER CANDLE+INCENSE 16X16CM,C,Z,3633,0,4,4,zero_demand_first46_weeks_cold_start
+23449,SET OF 6 EASTER RAINBOW CHICKS,C,Z,3634,0,12,12,zero_demand_first46_weeks_cold_start
+90069,RUBY GLASS CLUSTER NECKLACE,C,Z,3638,0,2,2,zero_demand_first46_weeks_cold_start
+23621,SET 10 CARDS DAVID'S MADONNA 17074,C,Z,3642,0,2,2,zero_demand_first46_weeks_cold_start
+23654,SET 10 CARD SNOWMAN 16965,C,Z,3679,0,4,4,zero_demand_first46_weeks_cold_start
+23608,SET 10 CARDS RUDOLPHS NOSE 17097,C,Z,3695,0,3,3,zero_demand_first46_weeks_cold_start
+23615,SET 10 CARDS PRINTED GRAPHIC 17219,C,Z,3712,0,3,3,zero_demand_first46_weeks_cold_start
+23441,HAND PAINTED HANGING EASTER EGG,C,Z,3723,0,20,20,zero_demand_first46_weeks_cold_start
+90184c,BLACK CHUNKY BEAD BRACELET W STRAP,C,Z,3726,0,1,1,zero_demand_first46_weeks_cold_start
+72802c,VANILLA SCENT CANDLE JEWELLED BOX,C,Z,3751,0,1,1,zero_demand_first46_weeks_cold_start
+85034b,3 WHITE CHOC MORRIS BOXED CANDLES,C,Z,3752,0,1,1,zero_demand_first46_weeks_cold_start
+23633,SET 10 CARDS WORLD CHILDREN 17067,C,Z,3765,0,3,3,zero_demand_first46_weeks_cold_start
+35598C,WHITE CHRISTMAS TREE 60CM,C,Z,3792,0,2,2,zero_demand_first46_weeks_cold_start
+79161A,ST GEORGE SET OF 10 PARTY LIGHTS,C,Z,3793,0,2,2,zero_demand_first46_weeks_cold_start
+23617,SET 10 CARDS SWIRLY XMAS TREE 17104,C,Z,3794,0,2,2,zero_demand_first46_weeks_cold_start
+23652,SET 10 CARD CHRISTMAS STAMPS 16963,C,Z,3796,0,2,2,zero_demand_first46_weeks_cold_start
+23649,SET 10 CARDS DECK THE HALLS 16960,C,Z,3808,0,2,2,zero_demand_first46_weeks_cold_start
+47593b,SCOTTIE DOGS BABY BIB,C,Z,3809,0,6,6,zero_demand_first46_weeks_cold_start
+84971l,LARGE HEART FLOWERS HOOK   ,C,Z,3818,0,2,2,zero_demand_first46_weeks_cold_start
+79151B,"SILICON CUBE 25W, BLUE",C,Z,3825,0,10,10,zero_demand_first46_weeks_cold_start
+47016,LIGHT DECORATION BATTERY OPERATED,C,Z,3832,0,2,2,zero_demand_first46_weeks_cold_start
+46776b,WOVEN BERRIES CUSHION COVER ,C,Z,3834,0,1,1,zero_demand_first46_weeks_cold_start
+46776e,WOVEN CANDY CUSHION COVER ,C,Z,3835,0,1,1,zero_demand_first46_weeks_cold_start
+79157B,UBO-LIGHT TRIOBASE BLUE,C,Z,3850,0,3,3,zero_demand_first46_weeks_cold_start
+23643,SET 10 CARDS CHRISTMAS BAUBLE 16954,C,Z,3856,0,1,1,zero_demand_first46_weeks_cold_start
+23602,SET 10 CARDS 3 WISE MEN 17107,C,Z,3861,0,1,1,zero_demand_first46_weeks_cold_start
+23609,SET 10 CARDS SNOWY ROBIN 17099,C,Z,3862,0,1,1,zero_demand_first46_weeks_cold_start
+23628,SET 10 CARDS TRIANGLE ICONS  17220,C,Z,3863,0,1,1,zero_demand_first46_weeks_cold_start
+90183c,BLACK DROP EARRINGS W LONG BEADS,C,Z,3864,0,1,1,zero_demand_first46_weeks_cold_start
+85049c,ROMANTIC PINKS RIBBONS ,C,Z,3874,0,1,1,zero_demand_first46_weeks_cold_start
+85179a,GREEN BITTY LIGHT CHAIN,C,Z,3875,0,1,1,zero_demand_first46_weeks_cold_start
+23664,FLOWER SHOP DESIGN MUG,C,Z,3890,0,1,1,zero_demand_first46_weeks_cold_start
+84550,CROCHET LILAC/RED BEAR KEYRING,C,Z,3891,0,1,1,zero_demand_first46_weeks_cold_start
+84206B,CAT WITH SUNGLASSES BLANK CARD,C,Z,3902,0,5,5,zero_demand_first46_weeks_cold_start
+51014c,"FEATHER PEN,COAL BLACK",C,Z,3905,0,1,1,zero_demand_first46_weeks_cold_start

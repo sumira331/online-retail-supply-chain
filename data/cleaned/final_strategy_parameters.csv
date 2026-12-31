@@ -1,0 +1,4 @@
+XYZClass,SKUs,ForecastMethod,LookbackWeeks,LeadTimeWeeks,TargetCSL,ErrorBufferMultiplier,HoldoutServicePct,HoldoutHits,HoldoutObservations,Formula
+X,973,moving_avg_4,4,2,0.950000,2.358227,94.224049,4584,4865,SS=BufferMultiplier×σL_pre；ROP_t=ceil(2×最近4周均值+SS)
+Y,1941,moving_avg_4,4,2,0.950000,3.380148,94.250386,9147,9705,SS=BufferMultiplier×σL_pre；ROP_t=ceil(2×最近4周均值+SS)
+Z,895,moving_avg_4,4,2,0.950000,3.467380,96.893855,4336,4475,SS=BufferMultiplier×σL_pre；ROP_t=ceil(2×最近4周均值+SS)
