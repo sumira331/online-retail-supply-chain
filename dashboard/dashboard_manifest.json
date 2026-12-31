@@ -1,0 +1,37 @@
+{
+  "generated_at_utc": "2026-12-30T13:29:14Z",
+  "inputs": {
+    "database": {
+      "path": "sql/online_retail_dw.sqlite",
+      "sha256": "8E9151AA9E49D1D649B73E7FEC11CAFF1472B8E8F69D8BFA3BDFEFA6183FA5E3",
+      "bytes": 100823040
+    },
+    "queries_sql": {
+      "path": "sql/03_dashboard_queries.sql",
+      "sha256": "00E7DAAC2A0D8A02B8AF5ED65D14FC1AAEB1C362F1BA25924EC8EFC19B4FD6B4"
+    }
+  },
+  "outputs": {
+    "index_html": {
+      "path": "dashboard/index.html",
+      "sha256": "ADFBDBA32DCE65E15B23B5E5339CCB94C68F35471DA96868293EE60C8D130239",
+      "bytes": 32555
+    },
+    "dashboard_data_json": {
+      "path": "dashboard/dashboard_data.json",
+      "sha256": "B84AB26E0B364C0DF58275448C4DDEC08CC098B23D140D9FF8A3DD9F6E515EE4",
+      "bytes": 29319
+    },
+    "screenshot": {
+      "path": "screenshots/dashboard.png",
+      "sha256": "DF0BAB9CF3EF7535B2B5354336305AAC860757C3023C46716B0C41D5EA6AE9A7",
+      "bytes": 506473,
+      "width": 1560,
+      "height": 2100,
+      "rendered_from_html_sha256": "ADFBDBA32DCE65E15B23B5E5339CCB94C68F35471DA96868293EE60C8D130239",
+      "browser": "chrome.exe",
+      "viewport": "1560x2100"
+    }
+  },
+  "render_command": "python 15_render_dashboard.py"
+}

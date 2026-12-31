@@ -1,0 +1,878 @@
+{
+  "generated_at_utc": "2026-12-30T13:28:24Z",
+  "database_sha256": "8E9151AA9E49D1D649B73E7FEC11CAFF1472B8E8F69D8BFA3BDFEFA6183FA5E3",
+  "queries": {
+    "kpi_overview": "SELECT\n    (SELECT COUNT(*) FROM dim_sku) AS entity_skus,\n    (SELECT COUNT(*) FROM fact_final_policy WHERE policy_status='calibrated_candidate') AS calibrated_skus,\n    (SELECT COUNT(*) FROM fact_final_policy WHERE policy_status='cold_start_insufficient_history') AS cold_start_skus,\n    (SELECT COUNT(*) FROM fact_final_policy WHERE policy_status='no_window_demand_review') AS no_window_demand_skus,\n    (SELECT ROUND(SUM(line_amount), 2) FROM fact_sales_lines) AS adjusted_sales_amount,\n    (SELECT SUM(demand_quantity) FROM fact_weekly_demand) AS demand_units,\n    (SELECT ROUND(SUM(hits) * 100.0 / SUM(holdout_observations), 4)\n       FROM fact_policy_benchmark\n      WHERE group_type='ALL' AND group_value='ALL'\n        AND strategy_id='moving_avg_4__empirical_pooled_xyz') AS holdout_csl_pct,\n    (SELECT ROUND(service_rate_pct, 4) FROM vw_policy_benchmark_overall\n      WHERE strategy_id='normal_preholdout') AS normal_preholdout_csl_pct;",
+    "abc_xyz_matrix": "SELECT abc_class, xyz_class, sku_count, sales_amount, demand_units, avg_cv\nFROM vw_abc_xyz_matrix\nORDER BY CASE abc_class WHEN 'A' THEN 1 WHEN 'B' THEN 2 ELSE 3 END,\n         CASE xyz_class WHEN 'X' THEN 1 WHEN 'Y' THEN 2 WHEN 'Z' THEN 3 ELSE 4 END;",
+    "forecast_benchmark_all": "SELECT model, horizon_weeks, skus, forecasts, actual_total, wmape_pct, mae, rmse, bias_pct\nFROM vw_forecast_benchmark\nORDER BY horizon_weeks,\n         CASE model WHEN 'moving_avg_4' THEN 1 WHEN 'ses_alpha_0.2' THEN 2\n                    WHEN 'moving_avg_8' THEN 3 ELSE 4 END;",
+    "policy_benchmark_overall": "SELECT strategy_id, family, anchor_model, buffer_scope, is_selected_candidate,\n       skus, holdout_observations, hits, service_rate_pct, service_gap_pct, target_csl,\n       median_safety_stock_raw, median_safety_stock_units, median_ss_weeks_pre,\n       p90_ss_weeks_pre, median_holdout_rop_units\nFROM vw_policy_benchmark_overall\nORDER BY service_rate_pct DESC, strategy_id;",
+    "policy_selected_xyz": "SELECT b.group_value AS xyz_class, b.skus, b.hits, b.holdout_observations,\n       b.service_rate_pct, b.median_ss_weeks_pre\nFROM fact_policy_benchmark b\nWHERE b.strategy_id='moving_avg_4__empirical_pooled_xyz'\n  AND b.group_type='XYZ'\nORDER BY b.group_value;",
+    "final_policy_coverage": "SELECT policy_status, policy_name, SUM(skus) AS skus\nFROM vw_final_policy_coverage\nGROUP BY policy_status, policy_name\nORDER BY CASE policy_status\n           WHEN 'calibrated_candidate' THEN 1\n           WHEN 'cold_start_insufficient_history' THEN 2 ELSE 3 END;",
+    "top_priority_skus": "SELECT s.sku_code, s.description, s.abc_class, s.xyz_class, s.cv,\n       f.safety_stock_raw, f.safety_stock_units, f.next_lead_time_forecast_raw,\n       f.next_reorder_point_units, f.holdout_service_pct\nFROM dim_sku s\nJOIN fact_final_policy f ON f.sku_code = s.sku_code\nWHERE f.policy_status = 'calibrated_candidate'\nORDER BY s.abc_rank\nLIMIT 10;",
+    "forecast_h2_by_xyz": "SELECT f.model, s.xyz_class, COUNT(*) AS skus,\n       ROUND(SUM(f.abs_error_sum) * 100.0 / SUM(f.actual_total), 4) AS wmape_pct,\n       ROUND((SUM(f.forecast_total) - SUM(f.actual_total)) * 100.0 / SUM(f.actual_total), 4) AS weighted_bias_pct\nFROM fact_forecast_sku f\nJOIN dim_sku s ON s.sku_code = f.sku_code\nWHERE f.horizon_weeks = 2\nGROUP BY f.model, s.xyz_class\nORDER BY f.model, s.xyz_class;",
+    "top_az_exceptions": "SELECT s.sku_code, s.description, s.cv, s.abc_rank,\n       f.safety_stock_units, f.next_reorder_point_units, f.holdout_service_pct\nFROM dim_sku s\nJOIN fact_final_policy f ON f.sku_code = s.sku_code\nWHERE s.abc_class='A' AND s.xyz_class='Z' AND f.policy_status='calibrated_candidate'\nORDER BY COALESCE(f.safety_stock_units, 0) DESC, s.sku_code\nLIMIT 6;"
+  },
+  "results": {
+    "kpi_overview": [
+      {
+        "entity_skus": 3907,
+        "calibrated_skus": 3809,
+        "cold_start_skus": 80,
+        "no_window_demand_skus": 18,
+        "adjusted_sales_amount": 9979020.32,
+        "demand_units": 5142529,
+        "holdout_csl_pct": 94.8648,
+        "normal_preholdout_csl_pct": 82.158
+      }
+    ],
+    "abc_xyz_matrix": [
+      {
+        "abc_class": "A",
+        "xyz_class": "X",
+        "sku_count": 358,
+        "sales_amount": 4848485.87,
+        "demand_units": 2221470,
+        "avg_cv": 0.922192
+      },
+      {
+        "abc_class": "A",
+        "xyz_class": "Y",
+        "sku_count": 180,
+        "sales_amount": 1976965.66,
+        "demand_units": 624393,
+        "avg_cv": 1.87573
+      },
+      {
+        "abc_class": "A",
+        "xyz_class": "Z",
+        "sku_count": 21,
+        "sales_amount": 163572.31,
+        "demand_units": 44225,
+        "avg_cv": 4.109763
+      },
+      {
+        "abc_class": "B",
+        "xyz_class": "X",
+        "sku_count": 355,
+        "sales_amount": 918408.3,
+        "demand_units": 686339,
+        "avg_cv": 1.049941
+      },
+      {
+        "abc_class": "B",
+        "xyz_class": "Y",
+        "sku_count": 397,
+        "sales_amount": 974383.19,
+        "demand_units": 604263,
+        "avg_cv": 1.91244
+      },
+      {
+        "abc_class": "B",
+        "xyz_class": "Z",
+        "sku_count": 40,
+        "sales_amount": 99607.55,
+        "demand_units": 35169,
+        "avg_cv": 4.43303
+      },
+      {
+        "abc_class": "C",
+        "xyz_class": "X",
+        "sku_count": 260,
+        "sales_amount": 216255.25,
+        "demand_units": 241475,
+        "avg_cv": 1.138065
+      },
+      {
+        "abc_class": "C",
+        "xyz_class": "Y",
+        "sku_count": 1368,
+        "sales_amount": 646059.95,
+        "demand_units": 584939,
+        "avg_cv": 2.156128
+      },
+      {
+        "abc_class": "C",
+        "xyz_class": "Z",
+        "sku_count": 910,
+        "sales_amount": 134362.69,
+        "demand_units": 100256,
+        "avg_cv": 4.909606
+      },
+      {
+        "abc_class": "C",
+        "xyz_class": "N",
+        "sku_count": 18,
+        "sales_amount": 919.55,
+        "demand_units": 0,
+        "avg_cv": null
+      }
+    ],
+    "forecast_benchmark_all": [
+      {
+        "model": "moving_avg_4",
+        "horizon_weeks": 1,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 65.1676,
+        "mae": 24.9801,
+        "rmse": 86.3601,
+        "bias_pct": -9.4076
+      },
+      {
+        "model": "ses_alpha_0.2",
+        "horizon_weeks": 1,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 63.2757,
+        "mae": 24.2548,
+        "rmse": 85.4684,
+        "bias_pct": -15.8994
+      },
+      {
+        "model": "moving_avg_8",
+        "horizon_weeks": 1,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 64.7815,
+        "mae": 24.8321,
+        "rmse": 86.8972,
+        "bias_pct": -15.4795
+      },
+      {
+        "model": "naive_last",
+        "horizon_weeks": 1,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 75.5217,
+        "mae": 28.949,
+        "rmse": 104.6515,
+        "bias_pct": -3.9498
+      },
+      {
+        "model": "moving_avg_4",
+        "horizon_weeks": 2,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 67.317,
+        "mae": 25.804,
+        "rmse": 88.9886,
+        "bias_pct": -13.0373
+      },
+      {
+        "model": "ses_alpha_0.2",
+        "horizon_weeks": 2,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 65.6041,
+        "mae": 25.1474,
+        "rmse": 88.4102,
+        "bias_pct": -18.8868
+      },
+      {
+        "model": "moving_avg_8",
+        "horizon_weeks": 2,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 67.1272,
+        "mae": 25.7312,
+        "rmse": 89.893,
+        "bias_pct": -18.545
+      },
+      {
+        "model": "naive_last",
+        "horizon_weeks": 2,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 77.0347,
+        "mae": 29.529,
+        "rmse": 105.8679,
+        "bias_pct": -6.8912
+      },
+      {
+        "model": "moving_avg_4",
+        "horizon_weeks": 4,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 71.8878,
+        "mae": 27.5561,
+        "rmse": 95.7244,
+        "bias_pct": -19.3048
+      },
+      {
+        "model": "ses_alpha_0.2",
+        "horizon_weeks": 4,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 69.9586,
+        "mae": 26.8165,
+        "rmse": 94.4673,
+        "bias_pct": -24.5411
+      },
+      {
+        "model": "moving_avg_8",
+        "horizon_weeks": 4,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 70.9477,
+        "mae": 27.1957,
+        "rmse": 95.4983,
+        "bias_pct": -24.5674
+      },
+      {
+        "model": "naive_last",
+        "horizon_weeks": 4,
+        "skus": 3889,
+        "forecasts": 50557,
+        "actual_total": 1937952,
+        "wmape_pct": 81.4205,
+        "mae": 31.2101,
+        "rmse": 111.5863,
+        "bias_pct": -15.5255
+      }
+    ],
+    "policy_benchmark_overall": [
+      {
+        "strategy_id": "moving_avg_4__empirical_pooled_all",
+        "family": "empirical_error_quantile",
+        "anchor_model": "moving_avg_4",
+        "buffer_scope": "ALL",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 18131,
+        "service_rate_pct": 95.20084,
+        "service_gap_pct": 0.20084,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 52.610004,
+        "median_safety_stock_units": 53.0,
+        "median_ss_weeks_pre": 8.897578,
+        "p90_ss_weeks_pre": 21.616099,
+        "median_holdout_rop_units": 73.0
+      },
+      {
+        "strategy_id": "moving_avg_8__empirical_pooled_all",
+        "family": "empirical_error_quantile",
+        "anchor_model": "moving_avg_8",
+        "buffer_scope": "ALL",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 18078,
+        "service_rate_pct": 94.922552,
+        "service_gap_pct": -0.077448,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 55.142287,
+        "median_safety_stock_units": 56.0,
+        "median_ss_weeks_pre": 9.325847,
+        "p90_ss_weeks_pre": 22.656549,
+        "median_holdout_rop_units": 74.0
+      },
+      {
+        "strategy_id": "naive_last__empirical_pooled_all",
+        "family": "empirical_error_quantile",
+        "anchor_model": "naive_last",
+        "buffer_scope": "ALL",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 18078,
+        "service_rate_pct": 94.922552,
+        "service_gap_pct": -0.077448,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 52.529187,
+        "median_safety_stock_units": 53.0,
+        "median_ss_weeks_pre": 8.883911,
+        "p90_ss_weeks_pre": 21.582894,
+        "median_holdout_rop_units": 69.0
+      },
+      {
+        "strategy_id": "moving_avg_4__empirical_pooled_xyz",
+        "family": "empirical_error_quantile",
+        "anchor_model": "moving_avg_4",
+        "buffer_scope": "XYZ",
+        "is_selected_candidate": 1,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 18067,
+        "service_rate_pct": 94.864794,
+        "service_gap_pct": -0.135206,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 51.392628,
+        "median_safety_stock_units": 52.0,
+        "median_ss_weeks_pre": 9.750346,
+        "p90_ss_weeks_pre": 24.299167,
+        "median_holdout_rop_units": 72.0
+      },
+      {
+        "strategy_id": "moving_avg_4__empirical_pooled_abc_xyz",
+        "family": "empirical_error_quantile",
+        "anchor_model": "moving_avg_4",
+        "buffer_scope": "ABC_XYZ",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 18049,
+        "service_rate_pct": 94.770281,
+        "service_gap_pct": -0.229719,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 49.3999,
+        "median_safety_stock_units": 50.0,
+        "median_ss_weeks_pre": 9.582299,
+        "p90_ss_weeks_pre": 21.256586,
+        "median_holdout_rop_units": 69.0
+      },
+      {
+        "strategy_id": "ses_alpha_0.2__empirical_pooled_all",
+        "family": "empirical_error_quantile",
+        "anchor_model": "ses_alpha_0.2",
+        "buffer_scope": "ALL",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 18044,
+        "service_rate_pct": 94.744027,
+        "service_gap_pct": -0.255973,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 53.702578,
+        "median_safety_stock_units": 54.0,
+        "median_ss_weeks_pre": 9.082358,
+        "p90_ss_weeks_pre": 22.06501,
+        "median_holdout_rop_units": 72.0
+      },
+      {
+        "strategy_id": "naive_last__empirical_pooled_xyz",
+        "family": "empirical_error_quantile",
+        "anchor_model": "naive_last",
+        "buffer_scope": "XYZ",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 18036,
+        "service_rate_pct": 94.702022,
+        "service_gap_pct": -0.297978,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 52.258955,
+        "median_safety_stock_units": 53.0,
+        "median_ss_weeks_pre": 9.631332,
+        "p90_ss_weeks_pre": 24.289048,
+        "median_holdout_rop_units": 69.0
+      },
+      {
+        "strategy_id": "naive_last__empirical_pooled_abc_xyz",
+        "family": "empirical_error_quantile",
+        "anchor_model": "naive_last",
+        "buffer_scope": "ABC_XYZ",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 18015,
+        "service_rate_pct": 94.591756,
+        "service_gap_pct": -0.408244,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 50.42411,
+        "median_safety_stock_units": 51.0,
+        "median_ss_weeks_pre": 9.542634,
+        "p90_ss_weeks_pre": 21.212097,
+        "median_holdout_rop_units": 66.0
+      },
+      {
+        "strategy_id": "moving_avg_8__empirical_pooled_xyz",
+        "family": "empirical_error_quantile",
+        "anchor_model": "moving_avg_8",
+        "buffer_scope": "XYZ",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 17999,
+        "service_rate_pct": 94.507745,
+        "service_gap_pct": -0.492255,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 52.19365,
+        "median_safety_stock_units": 53.0,
+        "median_ss_weeks_pre": 10.236699,
+        "p90_ss_weeks_pre": 24.299167,
+        "median_holdout_rop_units": 73.0
+      },
+      {
+        "strategy_id": "moving_avg_8__empirical_pooled_abc_xyz",
+        "family": "empirical_error_quantile",
+        "anchor_model": "moving_avg_8",
+        "buffer_scope": "ABC_XYZ",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 17981,
+        "service_rate_pct": 94.413232,
+        "service_gap_pct": -0.586768,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 50.786294,
+        "median_safety_stock_units": 51.0,
+        "median_ss_weeks_pre": 10.063236,
+        "p90_ss_weeks_pre": 21.33509,
+        "median_holdout_rop_units": 69.0
+      },
+      {
+        "strategy_id": "ses_alpha_0.2__empirical_pooled_xyz",
+        "family": "empirical_error_quantile",
+        "anchor_model": "ses_alpha_0.2",
+        "buffer_scope": "XYZ",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 17970,
+        "service_rate_pct": 94.355474,
+        "service_gap_pct": -0.644526,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 51.497131,
+        "median_safety_stock_units": 52.0,
+        "median_ss_weeks_pre": 10.033873,
+        "p90_ss_weeks_pre": 24.266486,
+        "median_holdout_rop_units": 72.0
+      },
+      {
+        "strategy_id": "ses_alpha_0.2__empirical_pooled_abc_xyz",
+        "family": "empirical_error_quantile",
+        "anchor_model": "ses_alpha_0.2",
+        "buffer_scope": "ABC_XYZ",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 17951,
+        "service_rate_pct": 94.25571,
+        "service_gap_pct": -0.74429,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 49.719591,
+        "median_safety_stock_units": 50.0,
+        "median_ss_weeks_pre": 9.856901,
+        "p90_ss_weeks_pre": 21.213728,
+        "median_holdout_rop_units": 68.0
+      },
+      {
+        "strategy_id": "naive_last__empirical_sku",
+        "family": "empirical_error_quantile",
+        "anchor_model": "naive_last",
+        "buffer_scope": "per_sku",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 16360,
+        "service_rate_pct": 85.901811,
+        "service_gap_pct": -9.098189,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 14.5,
+        "median_safety_stock_units": 15.0,
+        "median_ss_weeks_pre": 2.331615,
+        "p90_ss_weeks_pre": 14.098783,
+        "median_holdout_rop_units": 25.0
+      },
+      {
+        "strategy_id": "normal_09_full52_reference",
+        "family": "normal_hist_sigma",
+        "anchor_model": "static_mean52",
+        "buffer_scope": "full_sample_reference",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 16279,
+        "service_rate_pct": 85.476503,
+        "service_gap_pct": -9.523497,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 29.982776,
+        "median_safety_stock_units": 30.0,
+        "median_ss_weeks_pre": 5.034325,
+        "p90_ss_weeks_pre": 12.994154,
+        "median_holdout_rop_units": 45.0
+      },
+      {
+        "strategy_id": "moving_avg_4__empirical_sku",
+        "family": "empirical_error_quantile",
+        "anchor_model": "moving_avg_4",
+        "buffer_scope": "per_sku",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 16058,
+        "service_rate_pct": 84.316093,
+        "service_gap_pct": -10.683907,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 10.5,
+        "median_safety_stock_units": 11.0,
+        "median_ss_weeks_pre": 1.807143,
+        "p90_ss_weeks_pre": 14.382278,
+        "median_holdout_rop_units": 25.0
+      },
+      {
+        "strategy_id": "ses_alpha_0.2__empirical_sku",
+        "family": "empirical_error_quantile",
+        "anchor_model": "ses_alpha_0.2",
+        "buffer_scope": "per_sku",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 15971,
+        "service_rate_pct": 83.859281,
+        "service_gap_pct": -11.140719,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 8.004523,
+        "median_safety_stock_units": 9.0,
+        "median_ss_weeks_pre": 1.565837,
+        "p90_ss_weeks_pre": 14.705371,
+        "median_holdout_rop_units": 23.0
+      },
+      {
+        "strategy_id": "moving_avg_8__empirical_sku",
+        "family": "empirical_error_quantile",
+        "anchor_model": "moving_avg_8",
+        "buffer_scope": "per_sku",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 15667,
+        "service_rate_pct": 82.263061,
+        "service_gap_pct": -12.736939,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 7.875,
+        "median_safety_stock_units": 8.0,
+        "median_ss_weeks_pre": 1.541899,
+        "p90_ss_weeks_pre": 15.072302,
+        "median_holdout_rop_units": 22.0
+      },
+      {
+        "strategy_id": "normal_preholdout",
+        "family": "normal_hist_sigma",
+        "anchor_model": "static_mean_pre46",
+        "buffer_scope": "preholdout_only",
+        "is_selected_candidate": 0,
+        "skus": 3809,
+        "holdout_observations": 19045,
+        "hits": 15647,
+        "service_rate_pct": 82.158047,
+        "service_gap_pct": -12.841953,
+        "target_csl": 0.95,
+        "median_safety_stock_raw": 28.054863,
+        "median_safety_stock_units": 29.0,
+        "median_ss_weeks_pre": 4.744732,
+        "p90_ss_weeks_pre": 11.527022,
+        "median_holdout_rop_units": 42.0
+      }
+    ],
+    "policy_selected_xyz": [
+      {
+        "xyz_class": "X",
+        "skus": 973,
+        "hits": 4584,
+        "holdout_observations": 4865,
+        "service_rate_pct": 94.224049,
+        "median_ss_weeks_pre": 3.544806
+      },
+      {
+        "xyz_class": "Y",
+        "skus": 1941,
+        "hits": 9147,
+        "holdout_observations": 9705,
+        "service_rate_pct": 94.250386,
+        "median_ss_weeks_pre": 9.932914
+      },
+      {
+        "xyz_class": "Z",
+        "skus": 895,
+        "hits": 4336,
+        "holdout_observations": 4475,
+        "service_rate_pct": 96.893855,
+        "median_ss_weeks_pre": 22.689691
+      }
+    ],
+    "final_policy_coverage": [
+      {
+        "policy_status": "calibrated_candidate",
+        "policy_name": "moving_avg_4__empirical_pooled_xyz",
+        "skus": 3809
+      },
+      {
+        "policy_status": "cold_start_insufficient_history",
+        "policy_name": "manual_new_product_review",
+        "skus": 80
+      },
+      {
+        "policy_status": "no_window_demand_review",
+        "policy_name": "manual_no_window_demand_review",
+        "skus": 18
+      }
+    ],
+    "top_priority_skus": [
+      {
+        "sku_code": "22423",
+        "description": "REGENCY CAKESTAND 3 TIER",
+        "abc_class": "A",
+        "xyz_class": "X",
+        "cv": 0.509473,
+        "safety_stock_raw": 437.941494,
+        "safety_stock_units": 438,
+        "next_lead_time_forecast_raw": 439.5,
+        "next_reorder_point_units": 878,
+        "holdout_service_pct": 100.0
+      },
+      {
+        "sku_code": "85123A",
+        "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "abc_class": "A",
+        "xyz_class": "X",
+        "cv": 0.805679,
+        "safety_stock_raw": 1847.849697,
+        "safety_stock_units": 1848,
+        "next_lead_time_forecast_raw": 1760.5,
+        "next_reorder_point_units": 3609,
+        "holdout_service_pct": 100.0
+      },
+      {
+        "sku_code": "47566",
+        "description": "PARTY BUNTING",
+        "abc_class": "A",
+        "xyz_class": "X",
+        "cv": 0.711869,
+        "safety_stock_raw": 842.664765,
+        "safety_stock_units": 843,
+        "next_lead_time_forecast_raw": 456.5,
+        "next_reorder_point_units": 1300,
+        "holdout_service_pct": 100.0
+      },
+      {
+        "sku_code": "85099B",
+        "description": "JUMBO BAG RED RETROSPOT",
+        "abc_class": "A",
+        "xyz_class": "X",
+        "cv": 0.537683,
+        "safety_stock_raw": 1541.590703,
+        "safety_stock_units": 1542,
+        "next_lead_time_forecast_raw": 2752.5,
+        "next_reorder_point_units": 4295,
+        "holdout_service_pct": 80.0
+      },
+      {
+        "sku_code": "23084",
+        "description": "RABBIT NIGHT LIGHT",
+        "abc_class": "A",
+        "xyz_class": "Y",
+        "cv": 2.307772,
+        "safety_stock_raw": 1169.427305,
+        "safety_stock_units": 1170,
+        "next_lead_time_forecast_raw": 6864.0,
+        "next_reorder_point_units": 8034,
+        "holdout_service_pct": 40.0
+      },
+      {
+        "sku_code": "22086",
+        "description": "PAPER CHAIN KIT 50'S CHRISTMAS ",
+        "abc_class": "A",
+        "xyz_class": "Y",
+        "cv": 1.655977,
+        "safety_stock_raw": 1352.088313,
+        "safety_stock_units": 1353,
+        "next_lead_time_forecast_raw": 3426.5,
+        "next_reorder_point_units": 4779,
+        "holdout_service_pct": 40.0
+      },
+      {
+        "sku_code": "84879",
+        "description": "ASSORTED COLOUR BIRD ORNAMENT",
+        "abc_class": "A",
+        "xyz_class": "X",
+        "cv": 0.827861,
+        "safety_stock_raw": 1836.870361,
+        "safety_stock_units": 1837,
+        "next_lead_time_forecast_raw": 2532.0,
+        "next_reorder_point_units": 4369,
+        "holdout_service_pct": 100.0
+      },
+      {
+        "sku_code": "79321",
+        "description": "CHILLI LIGHTS",
+        "abc_class": "A",
+        "xyz_class": "X",
+        "cv": 1.145828,
+        "safety_stock_raw": 565.624522,
+        "safety_stock_units": 566,
+        "next_lead_time_forecast_raw": 1072.0,
+        "next_reorder_point_units": 1638,
+        "holdout_service_pct": 80.0
+      },
+      {
+        "sku_code": "22197",
+        "description": "POPCORN HOLDER",
+        "abc_class": "A",
+        "xyz_class": "X",
+        "cv": 0.996397,
+        "safety_stock_raw": 2407.214341,
+        "safety_stock_units": 2408,
+        "next_lead_time_forecast_raw": 6537.5,
+        "next_reorder_point_units": 8945,
+        "holdout_service_pct": 80.0
+      },
+      {
+        "sku_code": "22502",
+        "description": "PICNIC BASKET WICKER SMALL",
+        "abc_class": "A",
+        "xyz_class": "X",
+        "cv": 1.34986,
+        "safety_stock_raw": 160.79696,
+        "safety_stock_units": 161,
+        "next_lead_time_forecast_raw": 0.0,
+        "next_reorder_point_units": 161,
+        "holdout_service_pct": 100.0
+      }
+    ],
+    "forecast_h2_by_xyz": [
+      {
+        "model": "moving_avg_4",
+        "xyz_class": "X",
+        "skus": 973,
+        "wmape_pct": 56.7615,
+        "weighted_bias_pct": -7.5399
+      },
+      {
+        "model": "moving_avg_4",
+        "xyz_class": "Y",
+        "skus": 1945,
+        "wmape_pct": 73.6529,
+        "weighted_bias_pct": -18.5605
+      },
+      {
+        "model": "moving_avg_4",
+        "xyz_class": "Z",
+        "skus": 971,
+        "wmape_pct": 131.6188,
+        "weighted_bias_pct": -18.7204
+      },
+      {
+        "model": "moving_avg_8",
+        "xyz_class": "X",
+        "skus": 973,
+        "wmape_pct": 55.1594,
+        "weighted_bias_pct": -9.2153
+      },
+      {
+        "model": "moving_avg_8",
+        "xyz_class": "Y",
+        "skus": 1945,
+        "wmape_pct": 75.3738,
+        "weighted_bias_pct": -27.6241
+      },
+      {
+        "model": "moving_avg_8",
+        "xyz_class": "Z",
+        "skus": 971,
+        "wmape_pct": 126.7407,
+        "weighted_bias_pct": -31.8739
+      },
+      {
+        "model": "naive_last",
+        "xyz_class": "X",
+        "skus": 973,
+        "wmape_pct": 68.833,
+        "weighted_bias_pct": -4.4557
+      },
+      {
+        "model": "naive_last",
+        "xyz_class": "Y",
+        "skus": 1945,
+        "wmape_pct": 81.4868,
+        "weighted_bias_pct": -9.0404
+      },
+      {
+        "model": "naive_last",
+        "xyz_class": "Z",
+        "skus": 971,
+        "wmape_pct": 132.8877,
+        "weighted_bias_pct": -13.1327
+      },
+      {
+        "model": "ses_alpha_0.2",
+        "xyz_class": "X",
+        "skus": 973,
+        "wmape_pct": 54.3868,
+        "weighted_bias_pct": -9.5763
+      },
+      {
+        "model": "ses_alpha_0.2",
+        "xyz_class": "Y",
+        "skus": 1945,
+        "wmape_pct": 73.1465,
+        "weighted_bias_pct": -28.0579
+      },
+      {
+        "model": "ses_alpha_0.2",
+        "xyz_class": "Z",
+        "skus": 971,
+        "wmape_pct": 123.8184,
+        "weighted_bias_pct": -30.8018
+      }
+    ],
+    "top_az_exceptions": [
+      {
+        "sku_code": "21108",
+        "description": "FAIRY CAKE FLANNEL ASSORTED COLOUR",
+        "cv": 3.174348,
+        "abc_rank": 102,
+        "safety_stock_units": 3119,
+        "next_reorder_point_units": 4225,
+        "holdout_service_pct": 100.0
+      },
+      {
+        "sku_code": "23285",
+        "description": "PINK VINTAGE SPOT BEAKER",
+        "cv": 3.266411,
+        "abc_rank": 552,
+        "safety_stock_units": 1566,
+        "next_reorder_point_units": 1595,
+        "holdout_service_pct": 100.0
+      },
+      {
+        "sku_code": "22834",
+        "description": "HAND WARMER BABUSHKA DESIGN",
+        "cv": 3.339953,
+        "abc_rank": 351,
+        "safety_stock_units": 1549,
+        "next_reorder_point_units": 1644,
+        "holdout_service_pct": 100.0
+      },
+      {
+        "sku_code": "22188",
+        "description": "BLACK HEART CARD HOLDER",
+        "cv": 3.397586,
+        "abc_rank": 167,
+        "safety_stock_units": 1512,
+        "next_reorder_point_units": 1536,
+        "holdout_service_pct": 100.0
+      },
+      {
+        "sku_code": "47556B",
+        "description": "TEA TIME TEA TOWELS ",
+        "cv": 5.0,
+        "abc_rank": 417,
+        "safety_stock_units": 1301,
+        "next_reorder_point_units": 1300,
+        "holdout_service_pct": 100.0
+      },
+      {
+        "sku_code": "21623",
+        "description": "VINTAGE UNION JACK MEMOBOARD",
+        "cv": 3.223412,
+        "abc_rank": 62,
+        "safety_stock_units": 1029,
+        "next_reorder_point_units": 1070,
+        "holdout_service_pct": 100.0
+      }
+    ]
+  }
+}
